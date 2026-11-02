@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+.tools/
+qa/reference-video.mp4
+
+drafts/private-screenshots/
+drafts/private-dist-screenshots/
+user manual/
+user manual traceoo/

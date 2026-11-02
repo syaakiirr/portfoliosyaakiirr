@@ -1,0 +1,75 @@
+.motion-player {
+  --motion-edge: #e3e7e5;
+  position: relative;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0c1210;
+  box-shadow: 0 0 0 1px #18232114, 0 30px 60px -42px #0b1411a6;
+}
+.motion-player.is-landscape { width: 100%; }
+.motion-player.is-portrait { width: min(100%, calc(74svh * .5625), 430px); margin-inline: auto; }
+.motion-screen { position: relative; isolation: isolate; background: #0c1210; }
+.motion-screen video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: #0c1210; cursor: pointer; }
+.motion-player.is-portrait .motion-screen video { aspect-ratio: 9/16; }
+.motion-player .motion-center {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
+  width: 68px; height: 68px; display: grid; place-items: center; padding: 0;
+  border: 1px solid #ffffff8c; border-radius: 50%; color: #fff;
+  background: #0b1512a3; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: background .3s, color .3s, border-color .3s, opacity .3s, scale .3s;
+}
+.motion-player .motion-center svg { width: 24px; height: 24px; margin-left: 2px; }
+.motion-player .motion-center:is(:hover, :focus-visible) { background: #fff; color: #14211b; border-color: #fff; scale: 1.04; }
+.motion-player.is-playing .motion-center { opacity: 0; pointer-events: none; scale: .9; }
+.motion-loading {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 3;
+  padding: 9px 15px; border-radius: 999px; color: #fff; background: #0b1512d9;
+  font-family: var(--font-label); font-size: 9px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+}
+.motion-bar {
+  position: absolute; inset: auto 0 0; z-index: 2; display: flex; align-items: center; gap: 8px;
+  padding: 30px 14px 12px; color: #fff;
+  background: linear-gradient(180deg, #08100d00, #08100ddb 62%);
+}
+.motion-bar button {
+  width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; padding: 0;
+  border-radius: 50%; color: #fff; transition: background .2s, color .2s;
+}
+.motion-bar button:hover { background: #ffffff1f; color: #fff; }
+.motion-bar button svg { width: 19px; height: 19px; }
+.motion-scrub {
+  --motion-progress: 0%;
+  -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 54px; height: 26px;
+  background: transparent; cursor: pointer;
+}
+.motion-scrub::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #fff var(--motion-progress), #ffffff45 var(--motion-progress));
+}
+.motion-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 10px; height: 10px; margin-top: -4px;
+  border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #ffffff26;
+}
+.motion-scrub::-moz-range-track { height: 2px; border-radius: 2px; background: #ffffff45; }
+.motion-scrub::-moz-range-progress { height: 2px; border-radius: 2px; background: #fff; }
+.motion-scrub::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: #fff; }
+.motion-clock {
+  flex: 0 0 auto; min-width: 76px; text-align: right;
+  font-family: var(--font-label); font-size: 10px; font-variant-numeric: tabular-nums; letter-spacing: .06em; color: #ffffffc7;
+}
+.motion-bar button:focus-visible, .motion-scrub:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.motion-player:fullscreen { display: grid; place-items: center; width: 100vw; height: 100vh; border-radius: 0; background: #050807; }
+.motion-player:fullscreen .motion-screen { width: 100%; height: 100%; display: grid; place-items: center; }
+.motion-player:fullscreen video { width: auto; height: auto; max-width: 100vw; max-height: 100vh; aspect-ratio: auto; }
+.motion-player:fullscreen .motion-bar { width: 100%; }
+@media(max-width:700px) {
+  .motion-player .motion-center { width: 58px; height: 58px; }
+  .motion-player .motion-center svg { width: 20px; height: 20px; }
+  .motion-bar { gap: 4px; padding: 26px 10px 8px; }
+  .motion-bar button { width: 32px; height: 32px; }
+  .motion-clock { min-width: 68px; font-size: 9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .motion-player .motion-center { transition: none; }
+}

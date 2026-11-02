@@ -1,0 +1,44 @@
+export type CaseCopy = { en: string; ms: string };
+const copy = (en:string,ms:string):CaseCopy => ({en,ms});
+type Reflection = { intro:CaseCopy; worked:CaseCopy; learned:CaseCopy; next:CaseCopy };
+export const projectStories:Record<string,{title:CaseCopy;purpose:CaseCopy;audience:CaseCopy;workflow:CaseCopy[];features:CaseCopy[];reflection:Reflection}> = {
+ socihr: {
+  title:copy("A clearer view of staff engagement.","Gambaran lebih jelas tentang engagement staff."),
+  purpose:copy("Five companies share social posts with staff. SociHR gives HR a place to record engagement, review staff performance across departments, and prepare reports.","Lima syarikat berkongsi post media sosial dengan staff. SociHR menyediakan tempat untuk HR merekod engagement, menyemak prestasi mengikut jabatan dan menyediakan laporan."),
+  audience:copy("Built for HR to review staff participation across Facebook, Instagram and TikTok. Engagement is entered by HR; the system organises those records for review.","Dibina untuk HR menyemak penyertaan staff di Facebook, Instagram dan TikTok. Engagement dimasukkan oleh HR; sistem menyusun rekod tersebut untuk semakan."),
+  workflow:[copy("Each company posts twice a week. Links are shared in staff groups.","Setiap syarikat membuat post dua kali seminggu. Pautan dikongsi dalam kumpulan staff."),copy("Staff like, comment on and share the posts. HR records their engagement in SociHR.","Staff like, komen dan kongsi post. HR merekod engagement mereka dalam SociHR."),copy("HR reviews the dashboard and reports to identify strong participation and staff who need attention.","HR menyemak dashboard dan laporan untuk mengenal pasti penyertaan yang baik serta staff yang memerlukan perhatian.")],
+  features:[copy("Staff and department records","Rekod staff dan jabatan"),copy("Engagement performance dashboard","Dashboard prestasi engagement"),copy("Report generation","Penjanaan laporan")],
+  reflection:{
+   intro:copy("SociHR was the first system I built for real HR work. The hard part was not the dashboard; it was deciding what a useful engagement record should contain.","SociHR ialah sistem pertama yang saya bina untuk kerja HR sebenar. Bahagian susah bukan dashboard, tetapi menentukan apa yang perlu ada dalam satu rekod engagement yang berguna."),
+   worked:copy("Keeping staff, department and engagement records separate gave HR one place to check participation without rebuilding the same list for every report.","Mengasingkan rekod staff, jabatan dan engagement memberi HR satu tempat untuk menyemak penyertaan tanpa membina semula senarai yang sama untuk setiap laporan."),
+   learned:copy("HR staff move quickly between people and numbers. Clear labels and short summaries mattered more than extra settings.","Staff HR bergerak pantas antara nama dan angka. Label yang jelas dan ringkasan pendek lebih penting daripada terlalu banyak tetapan."),
+   next:copy("I would add saved report views and better empty states, so a new HR user can move from a blank dashboard to a finished report with fewer decisions.","Saya akan tambah paparan laporan tersimpan dan empty state yang lebih baik, supaya pengguna HR baharu boleh bergerak dari dashboard kosong ke laporan siap dengan lebih sedikit keputusan.")
+  }
+ },
+ traceoo:{
+  title:copy("Every application, with its follow-up story.","Setiap permohonan, bersama kronologi susulannya."),
+  purpose:copy("Traceoo records company facilities, personal loans and Land MD. Each application brings together its assigned officers and follow-up chronology, with an AI assistant to help users analyse the information.","Traceoo merekod facilities syarikat, personal loan dan Land MD. Setiap permohonan menggabungkan pegawai terlibat dan kronologi susulan, dengan pembantu AI untuk membantu pengguna menganalisis maklumat."),
+  audience:copy("For users handling company applications and the officers involved in follow-up actions. The dashboard provides an overview, while each application retains its own chronology.","Untuk pengguna yang mengurus permohonan syarikat serta pegawai yang terlibat dalam tindakan susulan. Dashboard memberi gambaran keseluruhan, sementara setiap permohonan mempunyai kronologi sendiri."),
+  workflow:[copy("Record an application under facilities, personal loans or Land MD.","Rekod permohonan di bawah facilities, personal loan atau Land MD."),copy("Assign the officers involved and add chronology entries when follow-up is needed.","Tetapkan pegawai terlibat dan tambah catatan kronologi apabila tindakan susulan diperlukan."),copy("Review information with the dashboard and AI assistant, then export to Word or PDF when required.","Semak maklumat melalui dashboard dan pembantu AI, kemudian eksport ke Word atau PDF apabila diperlukan.")],
+  features:[copy("Application dashboard","Dashboard permohonan"),copy("AI-assisted analysis","Analisis dengan bantuan AI"),copy("Officer assignment and follow-up chronology","Pegawai terlibat dan kronologi susulan"),copy("Word and PDF exports","Eksport Word dan PDF")],
+  reflection:{
+   intro:copy("Traceoo brought several parts together: applications, officers, a follow-up history and an AI assistant. Most of the work was keeping those parts in sync.","Traceoo menggabungkan beberapa bahagian: permohonan, pegawai, sejarah susulan dan pembantu AI. Sebahagian besar kerja ialah memastikan semua bahagian itu selari."),
+   worked:copy("Attaching follow-up entries to the application itself made the history readable. Anyone opening a record could see what happened without asking around.","Melampirkan catatan susulan pada permohonan itu sendiri menjadikan sejarah mudah dibaca. Sesiapa yang membuka rekod boleh nampak apa yang berlaku tanpa perlu bertanya."),
+   learned:copy("The AI assistant was only as useful as the record behind it. Structured fields and a clean chronology did more for the answers than prompt wording.","Pembantu AI hanya berguna setakat rekod di belakangnya. Medan yang tersusun dan kronologi yang kemas lebih membantu jawapan berbanding cara prompt ditulis."),
+   next:copy("I would invest earlier in search across applications and chronology, and show clearer loading and error states while the AI is thinking.","Saya akan melabur lebih awal dalam carian merentas permohonan dan kronologi, serta paparkan loading dan ralat yang lebih jelas semasa AI memproses.")
+  }
+ },
+ "fm-data":{
+   title:copy("Bank facilities, organised for review.","Bank facility, tersusun untuk semakan."),
+   purpose:copy("FM Data records company applications involving banks. It combines a dashboard, assigned officers and HOD review in a single web application.","FM Data merekod permohonan syarikat yang melibatkan bank. Ia menggabungkan dashboard, pegawai terlibat dan semakan HOD dalam satu aplikasi web."),
+  audience:copy("For users managing bank-facility applications, the officers involved, and heads of department reviewing those applications.","Untuk pengguna yang mengurus permohonan bank facility, pegawai terlibat dan ketua jabatan yang menyemak permohonan tersebut."),
+  workflow:[copy("Record the company’s bank-facility application.","Rekod permohonan bank facility syarikat."),copy("Associate the officers involved with the application.","Tetapkan pegawai yang terlibat dengan permohonan."),copy("Use the dashboard to review records and the HOD review feature for department-level review.","Gunakan dashboard untuk menyemak rekod dan fungsi semakan HOD untuk semakan peringkat jabatan.")],
+  features:[copy("Bank-facility application records","Rekod permohonan bank facility"),copy("Dashboard overview","Gambaran keseluruhan dashboard"),copy("HOD review and assigned officers","Semakan HOD dan pegawai terlibat")],
+  reflection:{
+    intro:copy("FM Data was a smaller system with a narrow job: record bank-facility applications and get them through review.","FM Data ialah sistem lebih kecil dengan tugas yang khusus: merekod permohonan bank facility dan membawanya melalui semakan."),
+   worked:copy("Putting the dashboard, assigned officers and HOD review in one application kept the review path visible from start to finish.","Meletakkan dashboard, pegawai terlibat dan semakan HOD dalam satu aplikasi menjadikan laluan semakan jelas dari mula hingga akhir."),
+   learned:copy("Without a framework, every state change had to be deliberate. That constraint taught me more about data flow than any tutorial.","Tanpa framework, setiap perubahan state perlu dirancang. Kekangan itu mengajar saya lebih banyak tentang aliran data berbanding mana-mana tutorial."),
+   next:copy("I would split the interface into smaller modules and add a few automated checks before the system grows further.","Saya akan pecahkan antara muka kepada modul lebih kecil dan tambah beberapa semakan automatik sebelum sistem berkembang lagi.")
+  }
+ }
+};

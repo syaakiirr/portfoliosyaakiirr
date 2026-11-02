@@ -1,0 +1,6 @@
+::view-transition-group(root) { animation-duration:760ms; animation-timing-function:cubic-bezier(.22,1,.36,1); }
+::view-transition-old(root) { animation:portfolio-page-away 620ms cubic-bezier(.22,1,.36,1) both; transform-origin:50% 35%; }
+::view-transition-new(root) { animation:portfolio-page-arrive 760ms cubic-bezier(.22,1,.36,1) both; mix-blend-mode:normal; }
+@keyframes portfolio-page-away { from { opacity:1; transform:scale(1); } to { opacity:0; transform:scale(.96) translateY(-24px); } }
+@keyframes portfolio-page-arrive { from { clip-path:inset(100% 0 0 0 round 36px); transform:translateY(32px); } to { clip-path:inset(0 0 0 0 round 0); transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) { ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) { animation:none!important; } }

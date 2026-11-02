@@ -1,0 +1,34 @@
+.perspective-gallery { padding:32px clamp(24px,5vw,80px) 20px; overflow:hidden; background:#f4f6f2; color:#183332; }
+.perspective-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; position:relative; z-index:5; }
+.perspective-heading>div>span { font-size:10px; letter-spacing:.1em; color:#61726b; }
+.perspective-heading h2 { font:400 clamp(30px,4vw,58px)/1.12 "Instrument Serif",Georgia,serif; margin:16px 0 0; letter-spacing:-.025em; }
+.perspective-heading>a { display:flex; align-items:center; gap:20px; min-height:44px; font-size:12px; border-bottom:1px solid #a9b7ae; }
+.perspective-stage { position:relative; height:clamp(360px,30vw,410px); max-width:1400px; margin:auto; isolation:isolate; }
+.perspective-watermark { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); white-space:nowrap; font:600 clamp(75px,15vw,220px)/1 "Oswald",sans-serif; letter-spacing:-.035em; color:#e3eae2; pointer-events:none; }
+.perspective-card { --mount:#dbd9ef; position:absolute; left:50%; top:50%; width:clamp(230px,36vw,500px); padding:10px; background:#fff; border:1px solid #e0e5dc; box-shadow:0 4px 8px #17282008,0 30px 55px -30px #18332c66; will-change:transform; border-radius:5px; text-decoration:none; }
+.perspective-card.tone-sage { --mount:#cddfd6; }.perspective-card.tone-sand { --mount:#eadfc8; }
+.perspective-mount { padding:clamp(15px,2.6vw,35px); background:var(--mount); border-radius:2px; transition:padding .6s cubic-bezier(.22,1,.36,1); }
+.perspective-browser { display:flex; align-items:center; justify-content:space-between; gap:8px; height:26px; background:#fff; padding:0 10px; border-radius:4px 4px 0 0; font-size:8px; color:#687471; border-bottom:1px solid #edf0ec; }
+.perspective-window-mark { letter-spacing:1px; font-size:18px; line-height:1; }
+.perspective-screen { overflow:hidden; border-radius:0 0 3px 3px; box-shadow:0 9px 20px #1e342322; background:#fff; }
+.perspective-screen img { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; }
+.perspective-card { z-index:0; scale:1; transition:scale .65s cubic-bezier(.22,1,.36,1),box-shadow .65s ease,z-index 0s .65s; }
+.perspective-card.is-front { z-index:6; scale:1.09; box-shadow:0 8px 16px #17282012,0 30px 55px -18px #18332c66; transition:scale .65s cubic-bezier(.22,1,.36,1),box-shadow .65s ease,z-index 0s; }
+.perspective-card:focus-visible { outline:2px solid #648d7c; outline-offset:5px; }
+.perspective-footer { display:flex; align-items:center; justify-content:space-between; gap:22px; border-top:1px solid #d7dfd5; padding-top:22px; font-size:12px; color:#52675b; }.perspective-footer>div { display:flex; gap:10px; }.perspective-footer button { padding:12px 16px; min-height:44px; border:1px solid #cbd6c9; border-radius:99px; font-size:11px; }.perspective-footer button:hover { background:#e6ede3; }
+@media(max-width:699px) { .perspective-gallery { padding-top:40px; }.perspective-heading { align-items:start; }.perspective-heading>a { font-size:10px; gap:8px; white-space:nowrap; }.perspective-stage { height:640px; }.perspective-card { width:min(310px,82vw); }.perspective-mount { padding:18px; }.perspective-footer { flex-direction:column; align-items:start; }.perspective-watermark { writing-mode:vertical-rl; font-size:100px; } }
+@media(prefers-reduced-motion:reduce) { .perspective-card,.perspective-card * { transition:none!important; } }
+
+.perspective-gallery { container-type:inline-size; }
+.perspective-card { width:min(19cqw,240px); padding:6px; }
+.perspective-mount { padding:clamp(8px,1cqw,14px); }
+@container(max-width:899px) {
+  .perspective-stage { height:440px; }
+  .perspective-card { width:min(29cqw,190px); }
+}
+@container(max-width:479px) {
+  .perspective-stage { height:430px; }
+  .perspective-card { width:36cqw; padding:4px; }
+  .perspective-mount { padding:6px; }
+  .perspective-browser { padding:0 6px; gap:4px; font-size:7px; }
+}

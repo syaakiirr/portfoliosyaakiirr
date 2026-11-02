@@ -1,0 +1,54 @@
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  background: #007d87;
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes grid-arrival {
+  from { opacity: 0; }
+  to { opacity: 1; transform: none; }
+}
+@keyframes name-arrival {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage .masthead, .hero-stage .hero-middle, .hero-stage .hero-actions { transition: opacity .45s ease; translate: none; }
+  .hero-stage.is-ready .masthead { animation: grid-arrival .65s ease backwards; }
+  .hero-stage.is-ready .identity { animation: name-arrival .9s .1s cubic-bezier(.22,1,.36,1) backwards; }
+  .hero-stage.is-ready .info-panels { animation: grid-arrival .9s .18s ease backwards; }
+  .hero-stage.is-ready .hero-actions { animation: grid-arrival .8s .25s ease backwards; }
+  .about-portrait img { translate: 0 var(--portrait-drift, 0px); }
+  .contact-buttons a, .project-directory a { transition: background-color .25s, color .25s, border-color .25s, translate .35s cubic-bezier(.16,1,.3,1); }
+  .contact-buttons a > span:last-child, .project-directory a > span { transition: transform .35s cubic-bezier(.16,1,.3,1); }
+  .contact-buttons a:is(:hover,:focus-visible) > span:last-child,
+  .project-directory a:is(:hover,:focus-visible) > span { transform: translate(3px,-3px); }
+  .orbit-controls button { transition: background-color .2s, border-color .2s, scale .2s; }
+  .orbit-controls button:active { scale: .94; }
+  .replay-action svg { transition: rotate .5s cubic-bezier(.16,1,.3,1); }
+  .replay-action:hover svg { rotate: -15deg; }
+  .main-nav a, .social-links a, .folder-details a, .orbit-header > a { position: relative; }
+  .main-nav a::after, .social-links a::after, .folder-details a::after, .orbit-header > a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: right;
+    transition: transform .35s cubic-bezier(.16,1,.3,1);
+  }
+  .main-nav a:is(:hover,:focus-visible)::after, .social-links a:is(:hover,:focus-visible)::after,
+  .folder-details a:is(:hover,:focus-visible)::after, .orbit-header > a:is(:hover,:focus-visible)::after {
+    transform: scaleX(1); transform-origin: left;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-buttons a:hover, .project-directory a:hover { translate: 0 -3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait img { translate: none; }
+  .folder-front, .folder-sheet, .orbit-open, .contact-buttons a, .project-directory a { transition: none !important; }
+}

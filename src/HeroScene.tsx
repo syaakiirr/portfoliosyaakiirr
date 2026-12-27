@@ -277,6 +277,7 @@ export default function HeroScene({
         const wakeData=new Float32Array(12);
         let lastX = -1000,
           lastY = -1000;
+        const identity = canvas.parentElement?.querySelector<HTMLElement>(".identity");
         const resize = () => {
           const bounds = canvas.getBoundingClientRect();
           width = bounds.width;
@@ -290,8 +291,10 @@ export default function HeroScene({
           const tablet = width < 1024;
           const nav=canvas.parentElement?.querySelector(".site-nav");
           const navBottom=nav?nav.getBoundingClientRect().bottom-bounds.top:100;
-          const safeTop=Math.max(mobile?140:110,navBottom+20);
-          const imageHeight = Math.max(1,Math.min((height-safeTop)/.72,width*(mobile ? 1.26 : tablet ? .9 : .66)/.75));
+          // On phones the portrait starts below the text. Offsets ignore the entrance animation.
+          const textBottom=mobile&&identity?identity.offsetTop+identity.offsetHeight+(identity.offsetParent as HTMLElement).offsetTop:0;
+          const safeTop=Math.max(mobile?140:110,navBottom+20,textBottom+36);
+          const imageHeight = Math.max(1,Math.min((height-safeTop)/(mobile ? .78 : .72),width*(mobile ? 1.5 : tablet ? .9 : .66)/.75));
           const imageWidth = imageHeight * 0.75;
           const left = width * (mobile ? 0.53 : 0.52) - imageWidth * 0.5;
           // Both portrait textures have transparent headroom above the subject.
@@ -334,6 +337,7 @@ export default function HeroScene({
         observer.observe(canvas);
         const navigation=parent.querySelector(".site-nav");
         if(navigation)observer.observe(navigation);
+        if(identity)observer.observe(identity);
         resize();
 
         const render = (now: number) => {

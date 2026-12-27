@@ -36,3 +36,9 @@ Orbit gallery: four unmodified user screenshots from socihr/ copied as socihr-or
 - Overwrote legacy aliases (`traceoo-dashboard-demo.png`, `traceoo-ai-demo.png`, `traceoo-followup-demo.png`) with matching HD authentic screenshots to prevent broken references.
 - Updated `projectLibrary.ts`, `ProjectFolders.tsx`, and `GalleryPage.tsx`. Production build verified.
 
+## Traceo & FM Data refresh (2026-12-27)
+Replaces the 2026-10-28 Traceo set and the earlier FM Data set. All in-app data is fictional.
+- Traceo: landing captured from the live site; in-app screens from `Traceo/docs/user-manual/img/`. The approval queue was removed because the feature no longer exists.
+- FM Data: captured from the current `facility/public` source using the mock data in `facility/docs/user-manual/source/fake-supabase.js`. The dashboard capture merges similar statuses into five.
+- FM Data now lives at `mf-facilitybank.netlify.app`; the old address returns 404.
+- `scripts/frame-fmdata.ps1` and `sistem FM Data/` belong to the old set. Do not rerun the script: it would overwrite the new images.

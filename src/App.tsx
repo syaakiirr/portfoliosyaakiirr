@@ -13,8 +13,8 @@ import useRouteTransition from "./useRouteTransition";
 type Language = "en" | "ms";
 const projects = [
  {name:"SociHR",url:"https://socihr.onrender.com",en:"Staff engagement dashboard",ms:"Dashboard engagement staff",stack:"React · ASP.NET · Supabase"},
- {name:"Traceoo",url:"https://traceoo.vercel.app",en:"Applications, analysis & follow-ups",ms:"Permohonan, analisis & susulan",stack:"Next.js · Cloudinary · Gemini API"},
- {name:"FM Data",url:"https://facilitydatabase.netlify.app",en:"Bank facilities & HOD review",ms:"Bank facility & semakan HOD",stack:"Vanilla JavaScript SPA"},
+ {name:"Traceoo",url:"https://traceoo.vercel.app",en:"Applications, analysis & follow-ups",ms:"Permohonan, analisis & susulan",stack:"Next.js · Supabase · Cloudinary · Gemini API"},
+ {name:"FM Data",url:"https://mf-facilitybank.netlify.app",en:"Bank facilities & HOD review",ms:"Bank facility & semakan HOD",stack:"Vanilla JavaScript SPA · Supabase"},
 ];
 export default function App(){
  const [language,setLanguage]=useState<Language>(()=>{try{return localStorage.getItem("portfolio-language")==="ms"?"ms":"en";}catch{return "en";}});
@@ -60,7 +60,7 @@ export default function App(){
  {!ready&&<div className="scene-loader" role="status"><span className="loader-mark">s.</span><span>{t("Loading portrait","Memuatkan potret")}</span></div>}
  <SiteNav language={language} onLanguage={setLanguage} current="home" className="masthead" onBrandClick={restart}/>
  <div className="hero-middle"><section className="identity" aria-label={t("About Syakir","Tentang Syakir")}><div className="name-block"><span className="developer-id">{t("WEBSITE DEVELOPER","PEMBANGUN WEBSITE")}</span><h1>@SYAAKIIRR</h1></div>
- <ul className="meta-rows"><li><MalaysiaFlag/><span>MALAYSIA</span></li><li><MetaIcon/><span>IT INTERN</span></li><li><MetaIcon building/><span>NAFZA BAKTI ENTERPRISE</span></li></ul></section>
+ <ul className="meta-rows"><li><MalaysiaFlag/><span>MALAYSIA</span></li><li><MetaIcon/><span>{t("ASSISTANT HR & FINANCE MANAGER","PENOLONG PENGURUS HR & KEWANGAN")}</span></li><li><MetaIcon building/><span>MUAZ MAJU SDN BHD</span></li></ul></section>
  <aside className="info-panels" aria-label={t("Developer overview","Ringkasan pembangun")}><div className="bracket-panel focus-panel"><span className="panel-eyebrow">{t("What I build","Apa yang saya bina")}</span><div className="focus-copy"><strong>{t("WEBSITES & SYSTEMS","WEBSITE & SISTEM")}</strong><span>REACT · TYPESCRIPT</span><span>{t("IDEA TO DEVELOPMENT","IDEA KE PEMBANGUNAN")}</span></div><svg className="computer-mark" viewBox="0 0 100 64" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M20 8h64v39H20zM10 55l10-8h64l8 8v3H10v-3ZM35 55h32M44 19l-8 8 8 8M61 19l8 8-8 8M55 17l-5 20"/><path d="M24 12h56v31H24z" opacity=".35"/></svg></div>
  <div className="bracket-panel stats-panel"><span className="panel-eyebrow">{t("The work so far","Hasil setakat ini")}</span><dl><div><dt>{t("Systems","Sistem")}</dt><dd>03</dd></div><div><dt>Dashboard</dt><dd>03</dd></div><div><dt>Developer</dt><dd>01</dd></div></dl></div></aside></div>
  <footer className="hero-actions"><button className="replay-action" onClick={restart}><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="15" stroke="currentColor"/><path d="m14 11 9 6-9 6V11Z" stroke="currentColor"/></svg><span><strong>{t("Replay reveal","Ulang reveal")}</strong><span>{t("MOVE CURSOR TO EXPLORE","GERAK CURSOR UNTUK CUBA")}</span></span></button>

@@ -1112,3 +1112,13 @@ html { scroll-behavior: smooth; }
 .site-language [aria-pressed=true] { color:#10132c; font-weight:700; }
 @media(max-width:760px) { .site-nav nav { gap:20px; } }
 @media(max-width:650px) { .site-nav { flex-wrap:wrap; gap:4px 16px; padding:16px 0; } .site-nav nav { order:3; width:100%; justify-content:center; flex-wrap:wrap; gap:6px 20px; } }
+
+@media(min-width:640px) and (max-width:1000px) { .meta-rows li:nth-child(2) span { max-width:19ch; white-space:normal; line-height:1.35; } }
+
+/* Phones: text first, portrait below it (HeroScene measures .identity). */
+@media(max-width:639px) {
+  .hero-middle { padding-top:24px; }
+  .scene-fallback img { height:56%; }
+  .meta-rows { margin-top:16px; gap:9px; }
+  .scene-bottom-fade { height:150px; background:linear-gradient(transparent,#f7fafb 62%); }
+}

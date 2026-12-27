@@ -4,10 +4,10 @@ import "./perspective.css";
 const screens = [
   { file: "socihr-orbit-home", project: "socihr", name: "SociHR", url: "socihr.onrender.com", detail: "People & engagement", tone: "violet" },
   { file: "traceoo-00-landing-1", project: "traceoo", name: "Traceoo", url: "traceoo.vercel.app", detail: "Facilities & follow-ups", tone: "sage" },
-  { file: "fmdata-00-landing-1", project: "fm-data", name: "FM Data", url: "facilitydatabase.netlify.app", detail: "Bank facilities", tone: "sand" },
+  { file: "fmdata-00-landing-1", project: "fm-data", name: "FM Data", url: "mf-facilitybank.netlify.app", detail: "Bank facilities", tone: "sand" },
   { file: "socihr-orbit-technology", project: "socihr", name: "SociHR", url: "socihr.onrender.com", detail: "Technology", tone: "violet" },
   { file: "traceoo-00-landing-2", project: "traceoo", name: "Traceoo", url: "traceoo.vercel.app", detail: "Landing page details", tone: "sage" },
-  { file: "fmdata-00-landing-2", project: "fm-data", name: "FM Data", url: "facilitydatabase.netlify.app", detail: "Landing page details", tone: "sand" },
+  { file: "fmdata-00-landing-2", project: "fm-data", name: "FM Data", url: "mf-facilitybank.netlify.app", detail: "Landing page details", tone: "sand" },
   { file: "socihr-orbit-intro", project: "socihr", name: "SociHR", url: "socihr.onrender.com", detail: "Introduction", tone: "violet" },
 ];
 type Pose = { x: number; y: number; angle: number };

@@ -6,7 +6,7 @@
 .perspective-stage { position:relative; height:clamp(360px,30vw,410px); max-width:1400px; margin:auto; isolation:isolate; }
 .perspective-watermark { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); white-space:nowrap; font:600 clamp(75px,15vw,220px)/1 "Oswald",sans-serif; letter-spacing:-.035em; color:#e3eae2; pointer-events:none; }
 .perspective-card { --mount:#dbd9ef; position:absolute; left:50%; top:50%; width:clamp(230px,36vw,500px); padding:10px; background:#fff; border:1px solid #e0e5dc; box-shadow:0 4px 8px #17282008,0 30px 55px -30px #18332c66; will-change:transform; border-radius:5px; text-decoration:none; }
-.perspective-card.tone-sage { --mount:#cddfd6; }.perspective-card.tone-sand { --mount:#eadfc8; }
+.perspective-card.tone-sage { --mount:#cddfd6; }.perspective-card.tone-sand { --mount:#eadfc8; }.perspective-card.tone-rose { --mount:#ebd3d8; }
 .perspective-mount { padding:clamp(15px,2.6vw,35px); background:var(--mount); border-radius:2px; transition:padding .6s cubic-bezier(.22,1,.36,1); }
 .perspective-browser { display:flex; align-items:center; justify-content:space-between; gap:8px; height:26px; background:#fff; padding:0 10px; border-radius:4px 4px 0 0; font-size:8px; color:#687471; border-bottom:1px solid #edf0ec; }
 .perspective-window-mark { letter-spacing:1px; font-size:18px; line-height:1; }

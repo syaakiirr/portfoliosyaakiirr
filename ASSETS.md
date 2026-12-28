@@ -42,3 +42,6 @@ Replaces the 2026-10-28 Traceo set and the earlier FM Data set. All in-app data 
 - FM Data: captured from the current `facility/public` source using the mock data in `facility/docs/user-manual/source/fake-supabase.js`. The dashboard capture merges similar statuses into five.
 - FM Data now lives at `mf-facilitybank.netlify.app`; the old address returns 404.
 - `scripts/frame-fmdata.ps1` and `sistem FM Data/` belong to the old set. Do not rerun the script: it would overwrite the new images.
+
+## Hasanah Gold screenshots (28 December 2026)
+`hasanah-*.png`: 13 captures of https://hasanahgold.onrender.com at 1440 x 900. The home page reviews section is left out on purpose because its reviews are samples.

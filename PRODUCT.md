@@ -8,7 +8,9 @@ Built all three systems independently; sole IT person at internship company. All
 - Traceoo: Next.js, Cloudinary, Gemini API. Facilities, personal loans and Land MD records; AI-assisted analysis, follow-up chronology, assigned officers, Word/PDF exports. Keep Land MD unchanged; acronym expansion unconfirmed.
 - Facility Database: Vanilla JavaScript SPA. Company bank-facility applications, HOD review and assigned officers.
 
-Services: websites, landing pages, CMS, custom systems including engagement, attendance and stock records.
+- Hasanah Gold (client website, separate from the internship): React, TypeScript, Vite, Three.js, Blender models. Landing page and catalogue for a 916 gold jewellery store in Kuala Terengganu. Search and category filters, 3D product views, reference gold price and estimate calculator, ring size finder, WhatsApp enquiries prefilled with product codes, Malay/English. No checkout. The reviews on the site are samples: never show or quote them here.
+
+Services: websites, landing pages, CMS, custom systems including engagement, attendance and stock records. Also: website maintenance, repairing websites built with AI, and redesigning websites that look too AI-generated.
 Skills/tools reported: TypeScript, React, Playwright, Context7, CodeGraph, MCP tools, Render, Vercel, GitHub. Avoid implying expertise in topics he is only exploring.
 English first, Malay switch. WhatsApp +60165057883; Instagram @syaaakiirr; TikTok @syaakiirr.
-Public project URLs: https://socihr.onrender.com ; https://traceoo.vercel.app ; https://mf-facilitybank.netlify.app .
+Public project URLs: https://socihr.onrender.com ; https://traceoo.vercel.app ; https://mf-facilitybank.netlify.app ; https://hasanahgold.onrender.com .

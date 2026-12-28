@@ -43,7 +43,7 @@ export default function MotionReel({ language }: { language: "en" | "ms" }) {
   return <section className="motion-reel" id="motion" aria-labelledby="motion-heading">
     <div className="motion-reel-inner">
       <header className="motion-reel-head">
-        <span className="motion-kicker">03 / {t("IN MOTION", "DALAM GERAKAN")}</span>
+        <span className="motion-kicker">04 / {t("IN MOTION", "DALAM GERAKAN")}</span>
         <h2 id="motion-heading">{t("Watch the systems move.", "Lihat sistem bergerak.")}</h2>
         <p>{t("Three short films built alongside the systems. Each one follows the interface in motion, from the first record to the report.", "Tiga filem pendek yang dibina bersama sistem. Setiap satu mengikut antara muka dalam gerakan, daripada rekod pertama hingga laporan.")}</p>
       </header>

@@ -49,4 +49,18 @@ export const projectLibrary = [
   {file:"fmdata-10-users-1",en:"User management & roles",ms:"Pengurusan pengguna & peranan",category:"settings",demo:true},
   {file:"fmdata-09-settings-1",en:"Settings & page access",ms:"Tetapan & akses halaman",category:"settings",demo:true},
   {file:"fmdata-09-settings-2",en:"Chart visibility & system metrics",ms:"Paparan carta & metrik sistem",category:"settings",demo:true}]},
+ {id:"hasanah-gold",name:"Hasanah Gold",url:"https://hasanahgold.onrender.com",stack:"React · TypeScript · Vite · Three.js · Blender",framed:false,en:"A landing page and catalogue for a gold jewellery store in Kuala Terengganu, with 3D product views and WhatsApp enquiries.",ms:"Landing page dan katalog untuk kedai barang kemas emas di Kuala Terengganu, dengan paparan produk 3D dan pertanyaan melalui WhatsApp.",screens:[
+  {file:"hasanah-00-home-1",en:"Home page",ms:"Laman utama",category:"landing",demo:false},
+  {file:"hasanah-00-home-2",en:"Featured pieces",ms:"Pilihan utama",category:"landing",demo:false},
+  {file:"hasanah-00-home-3",en:"Collections in store",ms:"Koleksi di butik",category:"landing",demo:false},
+  {file:"hasanah-01-collection-1",en:"Art of Gold carousel",ms:"Karusel Art of Gold",category:"landing",demo:false},
+  {file:"hasanah-01-collection-2",en:"Art of 916 short films",ms:"Filem pendek Art of 916",category:"landing",demo:false},
+  {file:"hasanah-05-hantaran-1",en:"Hantaran sets",ms:"Set hantaran",category:"landing",demo:false},
+  {file:"hasanah-06-about-1",en:"About the store",ms:"Tentang kedai",category:"landing",demo:false},
+  {file:"hasanah-02-catalogue-1",en:"Catalogue with search and filters",ms:"Katalog dengan carian dan tapisan",category:"catalogue",demo:false},
+  {file:"hasanah-02-product-1",en:"3D product view",ms:"Paparan produk 3D",category:"catalogue",demo:false},
+  {file:"hasanah-03-gold-price-1",en:"Gold reference price",ms:"Harga rujukan emas",category:"guides",demo:false},
+  {file:"hasanah-03-gold-price-2",en:"Price estimate calculator",ms:"Kalkulator anggaran harga",category:"guides",demo:false},
+  {file:"hasanah-04-guides-1",en:"Buying guides",ms:"Panduan membeli",category:"guides",demo:false},
+  {file:"hasanah-04-size-guide-1",en:"Ring size finder",ms:"Pencari saiz cincin",category:"guides",demo:false}]},
 ];

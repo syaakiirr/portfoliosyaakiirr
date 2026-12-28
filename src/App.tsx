@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import HeroScene from "./HeroScene";
+import Services from "./Services";
 import ProjectFolders from "./ProjectFolders";
 import MotionReel from "./MotionReel";
 import WorkGallery from "./WorkGallery";
@@ -15,6 +16,7 @@ const projects = [
  {name:"SociHR",url:"https://socihr.onrender.com",en:"Staff engagement dashboard",ms:"Dashboard engagement staff",stack:"React · ASP.NET · Supabase"},
  {name:"Traceoo",url:"https://traceoo.vercel.app",en:"Applications, analysis & follow-ups",ms:"Permohonan, analisis & susulan",stack:"Next.js · Supabase · Cloudinary · Gemini API"},
  {name:"FM Data",url:"https://mf-facilitybank.netlify.app",en:"Bank facilities & HOD review",ms:"Bank facility & semakan HOD",stack:"Vanilla JavaScript SPA · Supabase"},
+ {name:"Hasanah Gold",url:"https://hasanahgold.onrender.com",en:"Gold store landing page & catalogue",ms:"Landing page & katalog kedai emas",stack:"React · TypeScript · Three.js · Blender"},
 ];
 export default function App(){
  const [language,setLanguage]=useState<Language>(()=>{try{return localStorage.getItem("portfolio-language")==="ms"?"ms":"en";}catch{return "en";}});
@@ -67,6 +69,7 @@ export default function App(){
  <div className="social-links"><button className="visor-toggle" aria-pressed={reveal} onClick={()=>setReveal(v=>!v)}>{t("Dev mode","Mod dev")}<span className="toggle-mark" aria-hidden="true">{reveal?"−":"+"}</span></button><a href="https://www.instagram.com/syaaakiirr/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@syaakiirrr" target="_blank" rel="noreferrer">TikTok</a></div></footer>
  </section>
  <AboutProfile language={language}/>
+ <Services language={language}/>
  <ProjectFolders language={language}/>
  <MotionReel language={language}/>
  <WorkGallery language={language}/>

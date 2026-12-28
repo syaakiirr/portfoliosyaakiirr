@@ -3,7 +3,7 @@ import { projectLibrary } from "./projectLibrary";
 import SiteNav from "./SiteNav";
 import "./gallery-diary.css";
 
-const landingCovers = new Set(["socihr-orbit-home", "traceoo-00-landing-1", "fmdata-00-landing-1"]);
+const landingCovers = new Set(["socihr-orbit-home", "traceoo-00-landing-1", "fmdata-00-landing-1", "hasanah-00-home-1"]);
 // Lead with each project's landing hero, including the combined collection.
 const frames = Array.from({ length: Math.max(...projectLibrary.map(p => p.screens.length)) }, (_, i) =>
   projectLibrary.flatMap(project => project.screens[i] ? [{ ...project.screens[i], project: project.id, name: project.name }] : [])

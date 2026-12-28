@@ -1,4 +1,4 @@
-.project-archive .folder-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(24px,3vw,48px); max-width:1280px; }
+.project-archive .folder-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,3vw,48px); max-width:960px; }
 .project-archive .sheet-0 { z-index:3; transform:translate(0,-54px) rotate(2deg); }
 .project-archive .sheet-1 { z-index:1; transform:translate(-18px,-45px) rotate(-7deg); }
 .project-archive .folder-project:is(:hover,:has(:focus-visible),.is-expanded) .sheet-0 { transform:translate(0,-175px) rotate(-2deg); }
@@ -6,6 +6,7 @@
 .project-archive .folder-sheet img { object-fit:contain; background:white; }
 .project-archive .folder-project:nth-child(2) { --folder-delay:.3s; }
 .project-archive .folder-project:nth-child(3) { --folder-delay:.6s; }
+.project-archive .folder-project:nth-child(4) { --folder-delay:.9s; }
 @media(prefers-reduced-motion:no-preference) {
   .folder-scene.is-in-view { animation:folder-sway 5.8s ease-in-out var(--folder-delay,0s) infinite; }
   .folder-scene.is-in-view .folder-sheet { animation:folder-paper-peek 5.8s cubic-bezier(.22,1,.36,1) var(--folder-delay,0s) infinite; }
@@ -20,10 +21,6 @@
 @keyframes folder-paper-peek {
   0%,70%,100% { translate:0 0; }
   26%,42% { translate:0 -36px; }
-}
-@media(max-width:1000px) and (min-width:701px) {
-  .project-archive .folder-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .project-archive .folder-project:last-child { grid-column:1/-1; width:calc(50% - 12px); justify-self:center; }
 }
 @media(max-width:700px) {
   .project-archive .folder-grid { grid-template-columns:1fr; }

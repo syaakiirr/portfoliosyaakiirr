@@ -8,7 +8,7 @@ const screens = [
   { file: "socihr-orbit-technology", project: "socihr", name: "SociHR", url: "socihr.onrender.com", detail: "Technology", tone: "violet" },
   { file: "traceoo-00-landing-2", project: "traceoo", name: "Traceoo", url: "traceoo.vercel.app", detail: "Landing page details", tone: "sage" },
   { file: "fmdata-00-landing-2", project: "fm-data", name: "FM Data", url: "mf-facilitybank.netlify.app", detail: "Landing page details", tone: "sand" },
-  { file: "socihr-orbit-intro", project: "socihr", name: "SociHR", url: "socihr.onrender.com", detail: "Introduction", tone: "violet" },
+  { file: "hasanah-00-home-1", project: "hasanah-gold", name: "Hasanah Gold", url: "hasanahgold.onrender.com", detail: "Gold jewellery store", tone: "rose" },
 ];
 type Pose = { x: number; y: number; angle: number };
 export default function WorkGallery({ language }: { language: "en" | "ms" }) {
@@ -97,13 +97,13 @@ export default function WorkGallery({ language }: { language: "en" | "ms" }) {
     if (hovered.current === -1) setFront(-1);
   };
   return <section className="perspective-gallery" id="gallery" ref={root} aria-labelledby="perspective-heading">
-    <header className="perspective-heading"><div><span>04 / {t("SELECTED WORK", "HASIL PILIHAN")}</span><h2 id="perspective-heading">{t("A different perspective.", "Dari sudut berbeza.")}</h2></div><a href="#/gallery">{t("Explore gallery", "Teroka galeri")} <span aria-hidden="true">↗</span></a></header>
+    <header className="perspective-heading"><div><span>05 / {t("SELECTED WORK", "HASIL PILIHAN")}</span><h2 id="perspective-heading">{t("A different perspective.", "Dari sudut berbeza.")}</h2></div><a href="#/gallery">{t("Explore gallery", "Teroka galeri")} <span aria-hidden="true">↗</span></a></header>
     <div className="perspective-stage" ref={stage}>
       <span className="perspective-watermark" aria-hidden="true">IN FRAME</span>
       {screens.map((screen,i) => <a key={screen.file} href={`#/projects/${screen.project}`} ref={el => {cards.current[i] = el;}} className={`perspective-card tone-${screen.tone}${front === i ? " is-front" : ""}`} onPointerEnter={event => { if (event.pointerType !== "touch") hold(i); }} onPointerLeave={release} onPointerCancel={release} onFocus={() => focusCard(i)} onBlur={blurCard} aria-label={`${screen.name}, ${screen.detail}: ${t("view project", "lihat projek")}`}>
         <div className="perspective-mount"><div className="perspective-browser"><span className="perspective-window-mark" aria-hidden="true">◦ ◦ ◦</span><span>{screen.url}</span><span aria-hidden="true">↗</span></div><div className="perspective-screen"><img src={`/images/projects/${screen.file}.png`} alt={`${screen.name} landing page`} loading="lazy" draggable={false}/></div></div>
       </a>)}
     </div>
-    <footer className="perspective-footer"><p>{t("Three systems. Seven landing page views.", "Tiga sistem. Tujuh sudut landing page.")}</p><div><button onClick={() => {control.current.shuffle++;}}>{t("Shuffle views", "Susun semula")}</button><button aria-pressed={paused} onClick={() => { control.current.paused = !paused; setPaused(!paused); }}>{paused ? t("Resume motion", "Sambung gerakan") : t("Pause motion", "Jeda gerakan")}</button></div></footer>
+    <footer className="perspective-footer"><p>{t("Four projects. Seven landing page views.", "Empat projek. Tujuh sudut landing page.")}</p><div><button onClick={() => {control.current.shuffle++;}}>{t("Shuffle views", "Susun semula")}</button><button aria-pressed={paused} onClick={() => { control.current.paused = !paused; setPaused(!paused); }}>{paused ? t("Resume motion", "Sambung gerakan") : t("Pause motion", "Jeda gerakan")}</button></div></footer>
   </section>;
 }

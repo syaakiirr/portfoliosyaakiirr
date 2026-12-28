@@ -10,6 +10,7 @@ const entrances: [string, Entrance, number][] = [
   [".profile-note-identity", "left", 0],
   [".profile-note-intro, .profile-note-description", "rise", 70],
   [".profile-note-details, .profile-note-tools, .profile-note-contact", "rise", 70],
+  [".services-heading h2, .services-heading p", "title", 90],
   [".dossier-heading h2", "title", 0],
   [".dossier-portrait", "image", 0],
   [".dossier-lead, .dossier-description", "rise", 80],

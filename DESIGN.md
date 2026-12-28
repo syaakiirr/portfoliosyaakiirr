@@ -78,3 +78,6 @@ https://impeccable.style/designing/ and https://www.tasteskill.dev/ were consult
 
 
 
+
+## Services section redesign, 28 December 2026
+The owner asked for the "Already have a website?" section to be tidier and better looking. One invented bakery site is drawn in CSS/SVG and shown before and after with a draggable divider: outdated for maintenance, broken for AI repairs, a generic purple template for redesigns. The three services sit in an accordion beside it (one open at a time); on phones the comparison opens inside the chosen service. It is captioned as an illustration, not client work. Energy 2, rhythm 3, motion 2: the divider sweeps once when a service opens and stays still with reduced motion.

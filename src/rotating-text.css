@@ -1,0 +1,9 @@
+.rotating { display: inline-grid; overflow: hidden; overflow: clip; overflow-clip-margin: 0; padding-block: .06em .14em; margin-block: -.06em -.14em; vertical-align: bottom; text-align: left; }
+.rotating-word { grid-area: 1 / 1; white-space: nowrap; visibility: hidden; }
+.rotating-word.is-in, .rotating-word.is-out { visibility: visible; }
+.rotating-word>span[aria-hidden]>span { display: inline-block; }
+.rotating-word.is-in>span[aria-hidden]>span { animation: rotating-in .5s cubic-bezier(.16,1,.3,1) calc(var(--i)*20ms + 230ms) backwards; }
+.rotating-word.is-out>span[aria-hidden]>span { animation: rotating-out .24s cubic-bezier(.5,0,.9,.5) calc(var(--i)*8ms) forwards; }
+@keyframes rotating-in { from { transform: translateY(115%); } }
+@keyframes rotating-out { to { transform: translateY(-120%); } }
+@media(prefers-reduced-motion:reduce) { .rotating-word.is-out { visibility: hidden; } .rotating-word>span[aria-hidden]>span { animation: none !important; } }

@@ -1,0 +1,35 @@
+.film-expand { position: relative; height: 240svh; }
+.film-expand-stage { --film-w: min(100vw,177.78svh); position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; background: #f3f5f0; }
+.film-expand-shade { position: absolute; inset: 0; background: #0a1310; opacity: 0; }
+/* Film grain: one small tile on an oversized layer that jumps about. No blend mode, so the video stays cheap to draw. */
+.film-expand-stage>.film-expand-grain { position: absolute; inset: -200px; z-index: 3; background: url("/images/grain.png"); opacity: .17; pointer-events: none; }
+@media(prefers-reduced-motion:no-preference) { .film-expand-stage.is-near>.film-expand-grain { animation: film-grain .8s steps(1) infinite; } }
+@keyframes film-grain { 0% { transform: translate(0,0); } 12% { transform: translate(-87px,46px); } 25% { transform: translate(63px,-118px); } 37% { transform: translate(-141px,-72px); } 50% { transform: translate(112px,95px); } 62% { transform: translate(-38px,151px); } 75% { transform: translate(149px,-29px); } 87% { transform: translate(-105px,-160px); } }
+.film-expand-stage>* { grid-area: 1 / 1; }
+.film-expand-frame { position: relative; z-index: 2; display: block; width: var(--film-w); max-width: 100%; aspect-ratio: 16/9; padding: 0; overflow: hidden; border-radius: 26px; background: #dfe5dd; box-shadow: 0 0 0 2px #1823211f,0 50px 90px -60px #18232190; transform: scale(.54); will-change: transform; }
+.film-expand-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film-expand-frame:focus-visible { outline: 4px solid #315b43; outline-offset: -8px; }
+/* The words sit just above and just below the small frame: half its height is 27% of the film width x 9/16. */
+.film-expand-title { position: relative; z-index: 1; align-self: center; width: 100%; padding-inline: 22px; text-align: center; transform: translateY(calc(var(--film-w) * -.152 - 50% - 26px)); }
+.film-expand-title h2 { margin: 12px 0 0; font: 400 clamp(40px,min(5.4vw,9svh),84px)/1.02 "Instrument Serif",Georgia,serif; letter-spacing: -.045em; }
+.film-expand-title h2 span { display: inline-block; will-change: transform; }
+.film-expand-meta { position: relative; z-index: 1; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; padding-inline: 22px; font-size: 14px; line-height: 1.6; color: #45514b; transform: none; translate: 0 calc(var(--film-w) * .152 + 38px); }
+.film-expand-hint { color: #1f4a3a; font-weight: 500; }
+.film-expand-watch { position: relative; z-index: 3; align-self: end; margin-bottom: clamp(20px,4svh,40px); display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px 0 14px; border-radius: 8px; background: #10201b; color: #fff; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; }
+.film-expand-watch:hover { background: #1f4a3a; }
+.film-expand-watch svg { width: 20px; height: 20px; }
+@media(max-width:760px) {
+  .film-expand { height: 170svh; }
+  .film-expand-frame { transform: scale(.82); border-radius: 16px; }
+  .film-expand-title { transform: translateY(calc(var(--film-w) * -.231 - 50% - 26px)); }
+  .film-expand-title h2 { font-size: clamp(40px,12vw,60px); }
+  .film-expand-meta { translate: 0 calc(var(--film-w) * .231 + 44px); flex-direction: column; align-items: center; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .film-expand { height: auto; }
+  .film-expand-stage { position: relative; height: auto; display: flex; flex-direction: column; gap: 26px; padding: clamp(64px,7vw,110px) 22px 0; }
+  .film-expand-stage .film-expand-frame { transform: none; width: min(1000px,100%); }
+  .film-expand-title { transform: none; }
+  .film-expand-meta { translate: none; }
+  .film-expand-hint, .film-expand-watch { display: none; }
+}

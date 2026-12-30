@@ -200,8 +200,8 @@ export default function HeroScene({
         image.src = src;
       });
     Promise.all([
-      load("/images/syakir-clean-v2.png"),
-      load("/images/syakir-helmet.png"),
+      load("/images/syakir-clean-v2.webp"),
+      load("/images/syakir-helmet.webp"),
     ])
       .then((images) => {
         if (stopped) return;
@@ -340,8 +340,15 @@ export default function HeroScene({
         if(identity)observer.observe(identity);
         resize();
 
+        // Below the fold the shader has nothing to show; stop it so the rest of the page gets the GPU.
+        let onScreen = true;
+        const sight = new IntersectionObserver(([entry]) => {
+          const returning = entry.isIntersecting && !onScreen;
+          onScreen = entry.isIntersecting;
+          if (returning) { cancelAnimationFrame(frame); frame = requestAnimationFrame(render); }
+        });
         const render = (now: number) => {
-          if (stopped) return;
+          if (stopped || !onScreen) return;
           frame = requestAnimationFrame(render);
           if (document.hidden) return;
           const dt = Math.min((now - previous) / 1000, .05);
@@ -388,9 +395,11 @@ export default function HeroScene({
           gl.drawArrays(gl.TRIANGLES, 0, 6);
         };
         render(performance.now());
+        sight.observe(canvas);
         readyRef.current();
         cleanup = () => {
           observer.disconnect();
+          sight.disconnect();
           parent.removeEventListener("pointermove", move);
           parent.removeEventListener("pointerdown", move);
           parent.removeEventListener("pointerleave", leave);
@@ -426,7 +435,7 @@ export default function HeroScene({
       </span>
       {error && (
         <div className="scene-fallback">
-          <img src="/images/syakir-clean-v2.png" alt="Muhammad Syakir" />
+          <img src="/images/syakir-clean-v2.webp" alt="Muhammad Syakir" />
           <p role="status">
             {language === "en"
               ? "Interactive effect unavailable. Showing the original portrait."

@@ -45,3 +45,15 @@ Replaces the 2026-10-28 Traceo set and the earlier FM Data set. All in-app data 
 
 ## Hasanah Gold screenshots (28 December 2026)
 `hasanah-*.png`: 13 captures of https://hasanahgold.onrender.com at 1440 x 900. The home page reviews section is left out on purpose because its reviews are samples.
+- `syakir-clean-v2.webp` and `syakir-helmet.webp` (2026-12-29): the two hero portraits re-encoded at the same 1086 x 1448 size for faster loading. The site serves these; the PNG files are kept as originals.
+- `mediaslayer-home.webp` (2026-12-29): top of https://mediaslayer.netlify.app at 1440 wide, used under Website maintenance.
+
+## Hasanah Gold film (30 December 2026)
+`videos/hasanah-gold.mp4` (1280 x 720, 30 fps, 28 s) and its poster come from `HS Gold/promo-videos/09-dari-skrin`; the 1080p master is `HS Gold/promo-videos/output/09-hasanah-gold-dari-skrin-vo.mp4`. Approved by the owner. Voice and sound effects were made on a free ElevenLabs plan: keep the elevenlabs.io credit, and regenerate them on a paid plan before any commercial use.
+
+## Portfolio film (30 December 2026)
+`videos/portfolio.mp4` (1600 x 900, 30 fps, 41 s) and its poster come from `portfolio-film/13-komputer-bengkel`; the 1080p60 master is `portfolio-film/out/13-komputer-bengkel.mp4`. It shows public pages only, never a system's inside. Sound effects were made on a free ElevenLabs plan: keep the elevenlabs.io credit, and regenerate them on a paid plan before any commercial use.
+
+## Project grid and grain (30 December 2026)
+`images/projects/chroma/*.webp` are the four public landing pages, 1120 x 630, each with a grey copy. Traceoo's plain page background is extended a little at both sides so its headline is not cut. `images/grain.png` is generated noise, 200 x 200.
+`images/helmet-hop.webp` is the owner's own helmet, cut from the picture already used in the hero and the film.

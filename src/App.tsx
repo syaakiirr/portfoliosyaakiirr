@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import HeroScene from "./HeroScene";
 import Services from "./Services";
-import ProjectFolders from "./ProjectFolders";
+import ProjectGrid from "./ProjectGrid";
 import MotionReel from "./MotionReel";
 import WorkGallery from "./WorkGallery";
 import MyProjects from "./MyProjects";
@@ -70,7 +70,7 @@ export default function App(){
  </section>
  <AboutProfile language={language}/>
  <Services language={language}/>
- <ProjectFolders language={language}/>
+ <ProjectGrid language={language}/>
  <MotionReel language={language}/>
  <WorkGallery language={language}/>
  <SiteFooter language={language}/>

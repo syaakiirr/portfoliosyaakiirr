@@ -81,3 +81,35 @@ https://impeccable.style/designing/ and https://www.tasteskill.dev/ were consult
 
 ## Services section redesign, 28 December 2026
 The owner asked for the "Already have a website?" section to be tidier and better looking. One invented bakery site is drawn in CSS/SVG and shown before and after with a draggable divider: outdated for maintenance, broken for AI repairs, a generic purple template for redesigns. The three services sit in an accordion beside it (one open at a time); on phones the comparison opens inside the chosen service. It is captioned as an illustration, not client work. Energy 2, rhythm 3, motion 2: the divider sweeps once when a service opens and stays still with reduced motion.
+
+## Services that repair themselves, 29 December 2026
+After looking at jiro.build, 21st.dev and React Bits, the owner chose Services and the footer; the hero stays as it is. All of this is written for the site in plain CSS and WebGL; no component library was added.
+- Services: the before/after divider is replaced by one bakery drawing whose parts move from fault to finished as the slider is dragged. Before/after buttons play the whole change for visitors who do not drag. A short nudge shows that it can be dragged. The drawing assembles from tiles when a service opens.
+- The dark band repeats the hero's contour field. It redraws only on cursor movement (scroll-linked redraws lagged on the owner's Intel UHD 620 laptop), with no idle animation, and stays still with reduced motion.
+- Footer: a dark teal version with a full-width wordmark was tried and rejected on 30 December. The owner prefers the earlier white, minimal footer, which is restored. Do not replace it.
+
+## Growing film and portrait card, 30 December 2026
+The owner picked two ideas from 21st.dev and React Bits. Both are rewritten in plain CSS and React; no library was added.
+- In motion: the portfolio film grows from a framed preview to the full window. The page keeps its normal scroll (the original takes over the wheel); the stage is sticky and only transform and opacity change. Reduced motion shows a still frame.
+- About: the portrait sits on a card that tilts and shows a foil of contour rings around him. It animates only while the pointer is on it, plus one turn on arrival. No backdrop blur or stacked filters, because of the owner's Intel UHD 620 laptop.
+
+## Colour grid, paper plane, turning words and grain, 30 December 2026
+Four more ideas the owner picked from React Bits, rewritten without a library.
+- Projects: the folders are replaced by a grid of grey screenshots that turn to colour around the cursor. The owner's helmet hops at random between the four cards landing anywhere on a card, spills colour over the card with the same ink as SociHR's light and dark switch (`src/inkSpill.ts`), then draws it back before it leaves; it may pick any of the four, on screen or not, as the owner asked. The owner removed the pause button; reduced motion still keeps it still. The grey copies are files, so nothing is filtered while moving.
+- Contact: a message box whose paper plane icon flies out of the button, then opens WhatsApp with the text filled in. The site itself sends nothing, so the button says "WhatsApp opened", never "Sent".
+- Services heading: "I can fix it / redesign it / look after it" runs through once when it appears, then follows the open service.
+- In motion only: a still grain tile that jumps about, with no blend mode, to stay light on the owner's laptop.
+
+## Services as a repair workshop, 30 December 2026
+The owner chose this over the list with one comparison. Rewritten from React Bits' Status Mark, Stepper, Rewrite Diff, Tear Ticket and Glare Hover in plain CSS and React; no motion library, because this section once lagged on the owner's laptop.
+- Five job tickets in a rack (new website, business system, maintenance, repair, redesign); the open one lies beside them. Only the open ticket's demo is in the page.
+- A ticket's status is the real state of its demo: New, In progress or In repair, Done. The line saying the tickets are examples was removed at the owner's request, so never add client names or counts to them.
+- Repair keeps the self-repairing bakery site. The slider also drives three code corrections beside it. The maintenance version of that site was replaced by the checklist.
+- Glare Hover is on the rack tickets, where it reads as light on card and shows they can be pressed.
+- The mint stub is the WhatsApp link. It tears off along the holes before WhatsApp opens.
+- Mono type is only for job numbers, statuses and code.
+- Every open ticket is the same size, and so are the five in the rack. The size is a minimum height in `services.css` that fits the longest ticket (maintenance or redesign); if the copy grows, check the heights again. The drag labels under the comparison were removed at the owner's request.
+
+## Project film cards, 30 December 2026
+- Four films in two equal columns: SociHR and Hasanah Gold (landscape, words below), then Traceoo and FM Data (portrait, words beside). This replaced one wide card next to two narrow ones, whose words and buttons never lined up.
+- The picture is the play button and carries the length. The words keep one action, the case study, as a button at the owner's request: "See how I built it", no arrow, a teal plate inside the hero's corner brackets (`.frame-button`).

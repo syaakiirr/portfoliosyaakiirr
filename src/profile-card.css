@@ -1,0 +1,15 @@
+.foil-card { --on: 0; --turn-x: 0deg; --turn-y: 0deg; --drift-x: 0px; --drift-y: 0px; --foil-x: 50%; --foil-y: 50%; width: min(100%,390px); perspective: 1100px; touch-action: pan-y; user-select: none; }
+.foil-card-body { padding: 10px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px #17282b14,0 30px 50px -34px #0f3a3e80; transform: rotateX(var(--turn-x)) rotateY(var(--turn-y)); }
+.foil-card-tile { position: relative; aspect-ratio: 4/5; overflow: hidden; isolation: isolate; border-radius: 17px; background: linear-gradient(170deg,#0e8790 0%,#0a5f69 52%,#07343b 100%); }
+.foil-card-tile>* { position: absolute; }
+/* Foil: contour rings around the portrait, cut out of a spectrum that slides with the pointer. */
+.foil-card-foil { --rings: repeating-radial-gradient(circle at 50% 46%,#0000 0 19px,#000 20px 22px,#0000 23px 24px); inset: 0; background: repeating-linear-gradient(115deg,#7df0e4 0%,#7fb4ff 9%,#d6a5ff 17%,#ffb39c 25%,#ffe68a 32%,#7df0e4 40%) var(--foil-x) var(--foil-y) / 260% 260%; opacity: calc(.3 + var(--on) * .6); -webkit-mask: var(--rings); mask: var(--rings); }
+.foil-card-tile>img { left: -8px; bottom: -8px; width: calc(100% + 16px); height: calc(100% + 8px); max-width: none; object-fit: cover; object-position: center 30%; transform: translate3d(var(--drift-x),var(--drift-y),0); pointer-events: none; }
+.foil-card-light { inset: 0; background: radial-gradient(circle at var(--foil-x) var(--foil-y),#ffffff66 0%,#ffffff00 46%); opacity: calc(var(--on) * .75); pointer-events: none; }
+.foil-card-name { inset: auto 0 0; margin: 0; padding: 74px 20px 18px; display: flex; flex-direction: column; gap: 3px; color: #fff; background: linear-gradient(#04181b00,#04181bd9 62%); pointer-events: none; }
+.foil-card-name strong { font-size: 21px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+.foil-card-name span { font-size: 14px; line-height: 1.45; color: #dcebeb; }
+.foil-card-foot { margin: 0; display: flex; align-items: center; gap: 11px; padding: 12px 10px 4px 6px; font-size: 14px; line-height: 1.3; color: #17282b; }
+.foil-card-foot img { width: 38px; height: 38px; border-radius: 50%; background: #d3e8e6; object-fit: cover; object-position: center 30%; }
+.foil-card-foot strong { font-weight: 600; }
+.foil-card-foot span { margin-left: auto; color: #52676a; }

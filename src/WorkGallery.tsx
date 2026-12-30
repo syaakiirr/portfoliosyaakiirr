@@ -46,7 +46,7 @@ export default function WorkGallery({ language }: { language: "en" | "ms" }) {
     resize.observe(area); choose();
     poses.forEach((p,i) => Object.assign(p,destinations[i]));
     const paint = (now: number) => {
-      raf = requestAnimationFrame(paint);
+      raf = visible ? requestAnimationFrame(paint) : 0;
       const dt = Math.min((now - last) / 1000,.05); last = now;
       if (!visible || document.hidden) return;
       const c = control.current;
@@ -63,8 +63,8 @@ export default function WorkGallery({ language }: { language: "en" | "ms" }) {
         card.style.transform = `translate(-50%,-50%) translate3d(${p.x}px,${p.y}px,0) rotate(${p.angle}deg)`;
       });
     };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; },{rootMargin:"100px"});
-    observer.observe(root.current); raf = requestAnimationFrame(paint);
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(paint); },{rootMargin:"100px"});
+    observer.observe(root.current);
     return () => { cancelAnimationFrame(raf); resize.disconnect(); observer.disconnect(); };
   }, []);
   const cancelHover = () => {

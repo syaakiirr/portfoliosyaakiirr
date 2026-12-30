@@ -1,3 +1,5 @@
+import ProfileCard from "./ProfileCard";
+import FoldSend from "./FoldSend";
 import "./about-profile.css";
 
 export default function AboutProfile({language}:{language:"en"|"ms"}){
@@ -6,7 +8,7 @@ export default function AboutProfile({language}:{language:"en"|"ms"}){
   <div className="profile-note-layout">
    <header className="profile-note-identity">
     <h2 id="about-heading">{t("Hi, I’m","Hai, saya")}<br/><span>Syakir.</span></h2>
-    <div className="profile-note-signature"><img src="/images/syakir-clean-v2.png" alt={t("Muhammad Syakir","Muhammad Syakir")} loading="lazy"/><div><strong>@syaakiirr</strong><span>{t("Website developer · Malaysia","Pembangun website · Malaysia")}</span></div></div>
+    <ProfileCard role={t("Website developer","Pembangun website")} place="Malaysia"/>
    </header>
    <div className="profile-note-story">
     <p className="profile-note-intro">{t("I build websites and systems that help people get their work done.","Saya bina website dan sistem yang membantu orang menyelesaikan kerja mereka.")}</p>
@@ -20,7 +22,7 @@ export default function AboutProfile({language}:{language:"en"|"ms"}){
     <div className="profile-note-tools"><span>{t("What I work with","Tools yang saya gunakan")}</span><p>React <i>/</i> TypeScript <i>/</i> Next.js <i>/</i> ASP.NET <i>/</i> Supabase</p></div>
    </div>
   </div>
-  <footer className="profile-note-contact" id="contact"><p>{t("Have an idea? Let’s talk.","Ada idea? Jom berbincang.")}</p><nav aria-label={t("Contact Syakir","Hubungi Syakir")}><a className="profile-note-primary" href="https://wa.me/60165057883" target="_blank" rel="noreferrer">WhatsApp</a><a href="https://www.instagram.com/syaaakiirr/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@syaakiirrr" target="_blank" rel="noreferrer">TikTok</a></nav></footer>
+  <footer className="profile-note-contact" id="contact"><p>{t("Have an idea? Let’s talk.","Ada idea? Jom berbincang.")}</p><FoldSend language={language}/><nav aria-label={t("Contact Syakir","Hubungi Syakir")}><a href="https://www.instagram.com/syaaakiirr/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.tiktok.com/@syaakiirrr" target="_blank" rel="noreferrer">TikTok</a></nav></footer>
  </section>;
 }
 

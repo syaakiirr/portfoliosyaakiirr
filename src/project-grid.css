@@ -1,0 +1,22 @@
+.chroma-grid { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(34px,4vw,56px) clamp(20px,2.6vw,38px); max-width: 1180px; margin: clamp(40px,5vw,64px) auto 0; }
+.chroma-card { display: block; color: #17282b; }
+.chroma-shot { position: relative; display: block; overflow: hidden; border-radius: 12px; background: #e6eae8; box-shadow: 0 0 0 1px #17282b1a; transition: box-shadow .3s; }
+.chroma-shot img { display: block; width: 100%; height: auto; }
+/* Two colour copies: one the helmet spills as ink (clip-path from inkSpill.ts), one lit by the cursor. */
+.chroma-shot .chroma-ink { position: absolute; inset: 0; height: 100%; clip-path: circle(0px at 0px 0px); }
+.chroma-shot .chroma-colour { --x: 50%; --y: 50%; --r: 0px; position: absolute; inset: 0; height: 100%; -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),#000 45%,#0000 100%); mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),#000 45%,#0000 100%); }
+.chroma-helmet { position: absolute; left: 0; top: 0; z-index: 2; width: clamp(32px,2.9vw,42px); pointer-events: none; }
+.chroma-helmet img { display: block; width: 100%; height: auto; transform-origin: 50% 60%; }
+.chroma-card:hover .chroma-shot { box-shadow: 0 0 0 2px #007780; }
+.chroma-card:active .chroma-shot { box-shadow: 0 0 0 3px #00555c; }
+.chroma-card:focus-visible { outline: 3px solid #007780; outline-offset: 8px; border-radius: 12px; }
+.chroma-card:focus-visible .chroma-colour { -webkit-mask-image: none; mask-image: none; }
+.chroma-text { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: baseline; padding: 16px 2px 0; }
+.chroma-text strong { font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+.chroma-text>span { font-size: 15px; line-height: 1.5; text-align: right; color: #41565a; }
+.chroma-text small { grid-column: 1 / -1; font-size: 13px; line-height: 1.5; color: #56696c; }
+@media(max-width:700px) {
+  .chroma-grid { grid-template-columns: 1fr; max-width: 520px; }
+  .chroma-text { grid-template-columns: 1fr; }
+  .chroma-text>span { text-align: left; }
+}

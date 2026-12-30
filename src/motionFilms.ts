@@ -1,6 +1,6 @@
 export type MotionFilm = {
   id: string;
-  projectId: string;
+  projectId?: string;
   project: string;
   src: string;
   poster: string;
@@ -10,6 +10,7 @@ export type MotionFilm = {
   sound: boolean;
   title: { en: string; ms: string };
   note: { en: string; ms: string };
+  credit?: { en: string; ms: string };
 };
 
 export const motionFilms: MotionFilm[] = [
@@ -28,6 +29,23 @@ export const motionFilms: MotionFilm[] = [
       en: "Staff posts from five companies drift across the screen, then settle into one engagement view.",
       ms: "Post staff daripada lima syarikat bergerak di skrin, kemudian berkumpul dalam satu paparan engagement.",
     },
+  },
+  {
+    id: "hasanah-gold",
+    projectId: "hasanah-gold",
+    project: "Hasanah Gold",
+    src: "/videos/hasanah-gold.mp4",
+    poster: "/videos/posters/hasanah-gold.jpg",
+    orientation: "landscape",
+    seconds: 28,
+    duration: "0:28",
+    sound: true,
+    title: { en: "Out of the screen.", ms: "Keluar dari skrin." },
+    note: {
+      en: "The store’s own 3D jewellery, up close. Then a ring is picked from the real catalogue, turned by hand and asked about on WhatsApp. Narrated in Malay.",
+      ms: "Barang kemas 3D kedai ini, dari dekat. Kemudian sebentuk cincin dipilih daripada katalog sebenar, diputar dan ditanya di WhatsApp.",
+    },
+    credit: { en: "Voice and sound effects: elevenlabs.io", ms: "Suara dan kesan bunyi: elevenlabs.io" },
   },
   {
     id: "traceoo",
@@ -62,5 +80,23 @@ export const motionFilms: MotionFilm[] = [
     },
   },
 ];
+
+// The portfolio's own film. It opens the "In motion" section and has no case study.
+export const portfolioFilm: MotionFilm = {
+  id: "portfolio",
+  project: "@syaakiirr",
+  src: "/videos/portfolio.mp4",
+  poster: "/videos/posters/portfolio.jpg",
+  orientation: "landscape",
+  seconds: 41,
+  duration: "0:41",
+  sound: true,
+  title: { en: "Hi, got a minute?", ms: "Hai, ada masa seminit?" },
+  note: {
+    en: "This portfolio as a small computer: the services, the projects and a chat to finish. The film itself is in English.",
+    ms: "Portfolio ini sebagai sebuah komputer kecil: servis, projek dan chat di penghujung. Filem ini dalam Bahasa Inggeris.",
+  },
+  credit: { en: "Sound effects: elevenlabs.io", ms: "Kesan bunyi: elevenlabs.io" },
+};
 
 export const motionFilmFor = (projectId: string) => motionFilms.find(film => film.projectId === projectId);

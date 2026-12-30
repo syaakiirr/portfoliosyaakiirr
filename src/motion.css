@@ -1,10 +1,9 @@
-body::after {
-  content: "";
+.page-progress {
   position: fixed;
   inset: 0 0 auto;
   height: 2px;
   background: #007d87;
-  transform: scaleX(var(--page-progress, 0));
+  transform: scaleX(0);
   transform-origin: left;
   pointer-events: none;
   z-index: 1000;

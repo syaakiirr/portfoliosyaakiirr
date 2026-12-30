@@ -8,12 +8,12 @@ const clock = (value: number) => {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 };
 
-export default function MotionPlayer({ film, language, autoPlay = false }: { film: MotionFilm; language: "en" | "ms"; autoPlay?: boolean }) {
+export default function MotionPlayer({ film, language, autoPlay = false, startMuted = true }: { film: MotionFilm; language: "en" | "ms"; autoPlay?: boolean; startMuted?: boolean }) {
   const t = (en: string, ms: string) => language === "en" ? en : ms;
   const video = useRef<HTMLVideoElement>(null);
   const shell = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(startMuted);
   const [time, setTime] = useState(0);
   const [length, setLength] = useState(film.seconds);
   const [buffering, setBuffering] = useState(false);

@@ -1,0 +1,27 @@
+.fold-form { flex: 1 1 460px; max-width: 620px; }
+.fold-form label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #17282b; }
+.fold-row { display: flex; align-items: stretch; gap: 10px; }
+.fold-row textarea { flex: 1; min-width: 0; min-height: 56px; padding: 15px 16px; border: 1px solid #8fa5a6; border-radius: 8px; background: #fff; color: #17282b; font: inherit; font-size: 16px; line-height: 1.5; resize: none; field-sizing: content; max-height: 150px; }
+.fold-row textarea::placeholder { color: #5b6e71; }
+.fold-row textarea:focus-visible { outline: 2px solid #007780; outline-offset: 1px; border-color: #007780; }
+/* The colour always fills the button; the plane flies out through its right edge and is cut off there. */
+.fold-button { position: relative; container-type: inline-size; overflow: hidden; border-radius: 8px; flex: none; width: 206px; height: 58px; align-self: flex-end; display: flex; align-items: center; justify-content: center; gap: 10px; color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.fold-button:hover { color: #fff; }
+.fold-button:focus-visible { outline: 2px solid #007780; outline-offset: 3px; border-radius: 8px; }
+.fold-button[aria-disabled="true"] { cursor: default; }
+.fold-surface { position: absolute; inset: 0; border-radius: 8px; background: #183f40; transition: transform .3s cubic-bezier(.22,1,.36,1),background .2s; }
+.fold-button:hover .fold-surface { background: #245b5b; }
+.fold-button.is-ready:active .fold-surface { transform: scale(.97); }
+.fold-label { position: relative; transition: opacity .18s; }
+.fold-glyph { position: relative; width: 25px; height: 25px; }
+.fold-glyph svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fold-glyph path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.fold-glyph .fold-plane { fill: #ffffff2e; }
+.fold-button:is(.is-fold,.is-fly) .fold-label { opacity: 0; }
+.fold-button:is(.is-fold,.is-fly) .fold-glyph { translate: 75px 0; transition: translate .3s cubic-bezier(.22,1,.36,1); }
+.fold-button.is-fly .fold-glyph svg { animation: fold-fly .5s cubic-bezier(.5,0,.8,.6) forwards; }
+.fold-tick { stroke-dasharray: 1; animation: fold-tick .35s ease-out both; }
+@keyframes fold-fly { 0% { transform: none; } 24% { transform: translate(-12px,3px) rotate(8deg); } 100% { transform: translate(62cqw,-14px) rotate(12deg); } }
+@keyframes fold-tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media(max-width:560px) { .fold-form { flex-basis: auto; width: 100%; } .fold-row { flex-direction: column; } .fold-row textarea { width: 100%; } .fold-button { width: 100%; } .fold-button:is(.is-fold,.is-fly) .fold-glyph { translate: 76px 0; } }
+@media(prefers-reduced-motion:reduce) { .fold-form * { transition: none !important; animation: none !important; } }

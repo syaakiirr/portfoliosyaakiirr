@@ -11,6 +11,15 @@
     />
     <title>@syaakiirr | Website Developer</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Start the hero portraits before the app bundle arrives. Project and gallery pages do not use them.
+      if (!location.hash.startsWith("#/"))
+        for (const name of ["syakir-clean-v2", "syakir-helmet"]) {
+          const link = document.createElement("link");
+          Object.assign(link, { rel: "preload", as: "image", fetchPriority: "high", href: `/images/${name}.webp` });
+          document.head.append(link);
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

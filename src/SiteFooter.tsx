@@ -6,7 +6,7 @@ export default function SiteFooter({language}:{language:"en"|"ms"}) {
  return <footer className="closing-note">
   <div className="closing-note-content">
    <div className="closing-note-identity">
-    <a className="closing-note-profile" href="#top" aria-label={t("Syakir, home","Syakir, halaman utama")}><span className="closing-note-portrait"><img src="/images/syakir-clean-v2.png" alt="" loading="lazy"/></span><span><strong>Muhammad Syakir</strong><small>{t("Website developer","Pembangun website")}</small></span></a>
+    <a className="closing-note-profile" href="#top" aria-label={t("Syakir, home","Syakir, halaman utama")}><span className="closing-note-portrait"><img src="/images/syakir-clean-v2.webp" alt="" loading="lazy"/></span><span><strong>Muhammad Syakir</strong><small>{t("Website developer","Pembangun website")}</small></span></a>
     <p>{t("I build websites and systems that make everyday work easier.","Saya membina website dan sistem yang memudahkan kerja harian.")}</p>
    </div>
    <div className="closing-note-column"><h2>{t("Explore","Teroka")}</h2><nav aria-label={t("Footer navigation","Navigasi footer")}><a href="#top">{t("Home","Utama")}</a><a href="#about">{t("About me","Tentang saya")}</a><a href="#services">{t("Services","Servis")}</a><a href="#/projects">{t("My Projects","Projek Saya")}</a><a href="#/gallery">Gallery</a></nav></div>

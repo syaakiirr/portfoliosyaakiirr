@@ -48,6 +48,10 @@ export default function usePageMotion(projectPage: string) {
     const animations = new Map<Element, Animation>();
     const targets = new Map<Element, { kind: Entrance; delay: number }>();
     const root = document.documentElement;
+    // A property on the root would restyle the whole page on every scroll frame, so the bar is its own element.
+    const bar = document.createElement("div");
+    bar.className = "page-progress";
+    document.body.append(bar);
     let frame = 0;
     let observer: IntersectionObserver | undefined;
     const portrait = document.querySelector<HTMLElement>(".about-portrait img");
@@ -58,7 +62,7 @@ export default function usePageMotion(projectPage: string) {
     const update = () => {
       frame = 0;
       const range = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--page-progress", String(range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0));
+      bar.style.transform = `scaleX(${range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0})`;
       if (hero?.classList.contains("is-ready") && !preference.matches) {
         const bounds = hero.getBoundingClientRect();
         const progress = Math.max(0, Math.min(1, -bounds.top / Math.max(1,bounds.height)));
@@ -132,7 +136,7 @@ export default function usePageMotion(projectPage: string) {
       preference.removeEventListener("change", setup);
       portrait?.style.removeProperty("--portrait-drift");
       heroContent?.style.removeProperty("translate"); heroContent?.style.removeProperty("opacity"); heroPortrait?.style.removeProperty("translate");
-      root.style.removeProperty("--page-progress");
+      bar.remove();
     };
   }, [projectPage]);
 }
